@@ -1,8 +1,5 @@
 package org.skypro.skyshop.basket;
-
-import java.util.ArrayList;
-import java.util.List;
-import org.skypro.skyshop.product.Product;
+import org.skypro.skyshop.product.*;
 
 public class ProductBasket {
 
@@ -19,42 +16,32 @@ public class ProductBasket {
     }
 
     public int calculateTotalAmount() {
-        int cost = 0;
+        int totalSum = 0;
         for (int i = 0; i < count; i++) {
-            cost += products[i].getProductCost();
+            totalSum += products[i].getPrice();
         }
-        return cost;
+        return totalSum;
     }
 
+    public int specialProductsCount() {
+        int totalSpecialCount = 0;
+        for (int i = 0; i < count; i++) {
+            if (products[i].isSpecial()) {
+                totalSpecialCount++;
+            }
+        }
+        return totalSpecialCount;
+    }
 
     public void printTheBasket() {
         if (count == 0) {
-            System.out.println("в корзине пусто");
+            System.out.println("В корзине пусто");
         } else {
             for (int i = 0; i < count; i++) {
-                System.out.printf("%s: %d%n", products[i].getProductName(), products[i].getProductCost());
+                System.out.println(products[i]);
             }
-            System.out.printf("Итого: %d%n", calculateTotalAmount());
+            System.out.println("Итого: <" + calculateTotalAmount() + ">");
+            System.out.println("Специальных товаров: <" + specialProductsCount() + ">");
         }
-    }
-
-    public boolean findProductInTheBasket(String name) {
-        for (int i = 0; i < count; i++) {
-            if (name.equals(products[i].getProductName())) {
-                System.out.println(name + " - товар есть в корзине");
-                return true;
-
-            }
-        }
-        System.out.println(name + " - товар отсутствует в корзине");
-        return false;
-    }
-
-    public void clearBasket() {
-        for (int i = 0; i < count; i++) {
-            products[i] = null;
-        }
-        count = 0;
-        System.out.println("Корзина очищена");
     }
 }
