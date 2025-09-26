@@ -1,6 +1,8 @@
 package org.skypro.skyshop.product;
 
-public abstract class Product {
+import org.skypro.skyshop.Searchable;
+
+public abstract class Product implements Searchable {
 
     protected String productName;
 
@@ -21,5 +23,18 @@ public abstract class Product {
     @Override
     public String toString() {
         return "<" + productName + ">: <" + getPrice() + ">";
+    }
+
+    public String searchTerm() {
+        return "Название товара: " + productName;
+    }
+
+    public String getContentTipe() {
+        return "Тип товара: PRODUCT";
+    }
+
+    @Override
+    public String getObjectName() {
+        return productName;
     }
 }

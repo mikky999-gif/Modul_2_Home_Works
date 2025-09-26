@@ -24,4 +24,19 @@ public class DiscountedProduct extends Product {
     public boolean isSpecial() {
         return true;
     }
+
+    @Override
+    public String getContentType() {
+        return "PRODUCT";
+    }
+
+    @Override
+    public String getObjectName() {
+        return "";
+    }
+
+    @Override
+    public String getStringRepresentation() {
+        return super.getStringRepresentation();
+    }
 }

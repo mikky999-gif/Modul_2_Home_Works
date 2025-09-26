@@ -22,4 +22,19 @@ public class FixPriceProduct extends Product {
     public boolean isSpecial() {
         return true;
     }
+
+    @Override
+    public String getContentType() {
+        return "PRODUCT";
+    }
+
+    @Override
+    public String getObjectName() {
+        return productName;
+    }
+
+    @Override
+    public String getStringRepresentation() {
+        return super.getStringRepresentation();
+    }
 }
