@@ -5,10 +5,8 @@ import org.skypro.skyshop.base.SearchEngine;
 import org.skypro.skyshop.basket.ProductBasket;
 import org.skypro.skyshop.product.DiscountedProduct;
 import org.skypro.skyshop.product.FixPriceProduct;
-import org.skypro.skyshop.product.Product;
 import org.skypro.skyshop.product.SimpleProduct;
 
-import java.util.Arrays;
 
 public class App {
      public static void main(String[] args) {
@@ -33,7 +31,7 @@ public class App {
          productBasket.printTheBasket();
 
          System.out.println();
-         SearchEngine searchEngine = new SearchEngine(5);
+         SearchEngine searchEngine = new SearchEngine(10);
          searchEngine.add(simpleProduct);
          searchEngine.add(fixPriceProduct);
          searchEngine.add(discountedProduct);
@@ -46,6 +44,42 @@ public class App {
              if (s != null) {
                  System.out.println(s.getStringRepresentation());
              }
+         }
+         System.out.println();
+         System.out.println("Исключения в Java");
+         System.out.println();
+         SimpleProduct simpleProductNew = new SimpleProduct("Сосиски", 10);
+         System.out.println(simpleProductNew);
+         DiscountedProduct discountedProductNew = new DiscountedProduct("Конфеты", 100, 10);
+         System.out.println(discountedProductNew);
+         System.out.println();
+         System.out.println("Обработка исключений:");
+         try {
+             SimpleProduct zeroPriceProduct = new SimpleProduct("Хлеб", 0);
+         } catch(IllegalArgumentException ex) {
+             System.err.println(ex.getMessage());
+         }
+         try {
+             DiscountedProduct invalidDiscountProduct = new DiscountedProduct("Газировка", -50, 150);
+         } catch(IllegalArgumentException ex) {
+             System.err.println(ex.getMessage());
+         }
+         try {
+             DiscountedProduct validDiscountProduct = new DiscountedProduct("Молоко", 60, 10);
+             System.out.println(validDiscountProduct);
+         } catch(IllegalArgumentException ex) {
+             System.err.println(ex.getMessage());
+         }
+         System.out.println();
+         System.out.println("Поиск наилучшего соответствия:");
+         searchEngine.add(new Article("Статья А", "hellopkjmkllhellolkll;;'';kkhellollllkjkhello"));
+         searchEngine.add(new Article("Статья B", "hellojklkkhellol;'lp[;'olphellokjhkj"));
+         searchEngine.add(new Article("Статья C", "hello"));
+         try {
+             Searchable bestMatch = searchEngine.findBestMatch(" ");
+             System.out.println("Лучший результат: " + bestMatch.getObjectName());
+         } catch (BestResultNotFound e) {
+             System.err.println(e.getMessage());
          }
      }
 }
