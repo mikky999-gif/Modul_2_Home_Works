@@ -21,19 +21,4 @@ public class SimpleProduct extends Product {
     public boolean isSpecial() {
         return false;
     }
-
-    @Override
-    public String getContentType() {
-        return "PRODUCT";
-    }
-
-    @Override
-    public String getObjectName() {
-        return "Название товара: " + productName;
-    }
-
-    @Override
-    public String getStringRepresentation() {
-        return super.getStringRepresentation();
-    }
 }

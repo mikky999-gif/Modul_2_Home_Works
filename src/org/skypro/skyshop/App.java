@@ -41,23 +41,11 @@ public class App {
          Article articleMeet = new Article("Рыбу необходимо употреблять в пищу ежедневно.", "Рыба");
          searchEngine.add(articleOrange);
          searchEngine.add(articleMeet);
-         Searchable[] results1 = searchEngine.search("Лимон");
-         for (Searchable s : results1) {
+         Searchable[] results = searchEngine.search("Апельсин");
+         for (Searchable s : results) {
              if (s != null) {
                  System.out.println(s.getStringRepresentation());
              }
          }
-         /*Searchable[] results2 = searchEngine.search("Мясо");
-         for (Searchable s : results2) {
-             if (s != null) {
-                 System.out.println(s.getStringRepresentation());
-             }
-         }
-         Searchable[] results3 = searchEngine.search("Колбаса");
-         for (Searchable s : results3) {
-             if (s != null) {
-                 System.out.println(s.getStringRepresentation());
-             }
-         }*/
      }
 }

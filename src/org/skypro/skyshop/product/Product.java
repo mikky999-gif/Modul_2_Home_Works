@@ -21,20 +21,21 @@ public abstract class Product implements Searchable {
     }
 
     @Override
+    public String getContentType() {
+        return "PRODUCT";
+    }
+
+    @Override
+    public String getObjectName() {
+        return productName;
+    }
+
+    @Override
     public String toString() {
         return "<" + productName + ">: <" + getPrice() + ">";
     }
 
     public String searchTerm() {
         return "Название товара: " + productName;
-    }
-
-    public String getContentTipe() {
-        return "Тип товара: PRODUCT";
-    }
-
-    @Override
-    public String getObjectName() {
-        return productName;
     }
 }
