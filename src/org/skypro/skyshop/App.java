@@ -5,11 +5,16 @@ import org.skypro.skyshop.base.SearchEngine;
 import org.skypro.skyshop.basket.ProductBasket;
 import org.skypro.skyshop.product.DiscountedProduct;
 import org.skypro.skyshop.product.FixPriceProduct;
+import org.skypro.skyshop.product.Product;
 import org.skypro.skyshop.product.SimpleProduct;
+
+import java.util.List;
 
 
 public class App {
-     public static void main(String[] args) {
+    private static List<Product> deletedProducts;
+
+    public static void main(String[] args) {
 
          SimpleProduct simpleProduct = new SimpleProduct("Апельсин", 80);
          System.out.println(simpleProduct.getProductName());
@@ -39,13 +44,13 @@ public class App {
          Article articleMeet = new Article("Рыбу необходимо употреблять в пищу ежедневно.", "Рыба");
          searchEngine.add(articleOrange);
          searchEngine.add(articleMeet);
-         Searchable[] results = searchEngine.search("Апельсин");
-         for (Searchable s : results) {
+        // Searchable[] results = searchEngine.search("Апельсин");
+        /* for (Searchable s : results) {
              if (s != null) {
                  System.out.println(s.getStringRepresentation());
              }
          }
-         System.out.println();
+         System.out.println();*/
          System.out.println("Исключения в Java");
          System.out.println();
          SimpleProduct simpleProductNew = new SimpleProduct("Сосиски", 10);
@@ -81,5 +86,48 @@ public class App {
          } catch (BestResultNotFound e) {
              System.err.println(e.getMessage());
          }
+         System.out.println();
+         System.out.println("Тема Framework: List");
+         productBasket.deleteFromBasket("Мясо");
+         productBasket.deleteFromBasket("orange");
+         System.out.println();
+         productBasket.printTheBasket();
+         System.out.println();
+         deletedProducts = productBasket.deleteFromBasket("orange");
+         if (deletedProducts.isEmpty()) {
+             System.out.println("Список пуст.");
+         } else {
+             System.out.println("Удалённые продукты:");
+             deletedProducts.forEach(System.out::println);
+         }
+         System.out.println();
+         System.out.println("Финальное содержимое корзины:");
+         productBasket.printTheBasket();
+         System.out.println();
+         System.out.println("Демонстрация SearchEngine:");
+        try {
+            Searchable bestMatch = searchEngine.findBestMatch("hello");
+            System.out.println("Лучший результат: " + bestMatch.getObjectName());
+        } catch (BestResultNotFound e) {
+            System.err.println(e.getMessage());
+        }
+        try {
+            Searchable bestMatch = searchEngine.findBestMatch("uy");
+            System.out.println("Лучший результат: " + bestMatch.getObjectName());
+        } catch (BestResultNotFound e) {
+            System.err.println(e.getMessage());
+        }
+        try {
+            Searchable bestMatch = searchEngine.findBestMatch("  ");
+            System.out.println("Лучший результат: " + bestMatch.getObjectName());
+        } catch (BestResultNotFound e) {
+            System.err.println(e.getMessage());
+        }
+        System.out.println();
+
+
+
+         System.out.println();
+         System.out.println();
      }
 }

@@ -3,28 +3,27 @@ package org.skypro.skyshop.base;
 import org.skypro.skyshop.BestResultNotFound;
 import org.skypro.skyshop.Searchable;
 
-public class SearchEngine {
-    private Searchable[] elements;
-    private int currentSize;
+import java.util.ArrayList;
+import java.util.List;
 
-    public SearchEngine(int arraySize) {
-        elements = new Searchable[arraySize];
-        currentSize = 0;
+public class SearchEngine {
+
+    private List<Searchable> elements;
+    //int currentSize = 0;
+
+    public SearchEngine(int initialCapacity) {
+       elements = new ArrayList<>(initialCapacity);
     }
 
     public void add(Searchable element) {
-        if (currentSize >= elements.length) {
-            throw new IndexOutOfBoundsException("Массив заполнен");
-        }
-        elements[currentSize++] = element;
+        elements.add(element);
     }
 
-    public Searchable[] search(String query) {
-        Searchable[] result = new Searchable[10];
-        int index = 0;
-        for (int i = 0; i < currentSize && index < 10; i++) {
-            if (elements[i].searchTerm().contains(query)) {
-                result[index++] = elements[i];
+    public List<Searchable> search(String query) {
+        List<Searchable> result = new ArrayList<>();
+        for (Searchable item : elements) {
+            if (item.searchTerm().contains(query)) {
+                result.add(item);
             }
         }
         return result;
@@ -37,8 +36,7 @@ public class SearchEngine {
         Searchable bestMatch = null;
         int maxCount = -1;
 
-        for (int i = 0; i < currentSize; i++) {
-            Searchable item = elements[i];
+        for (Searchable item : elements) {
             if (item != null) {
                 String searchTerm = item.searchTerm().toLowerCase();
                 String searchLower = search.toLowerCase();
@@ -50,7 +48,7 @@ public class SearchEngine {
                 }
             }
         }
-        if (maxCount <=0) {
+        if (maxCount <= 0) {
             throw new BestResultNotFound("Не удалось найти лучшее совпадение");
         }
         return bestMatch;
@@ -59,9 +57,9 @@ public class SearchEngine {
     public int countOccurrences(String text, String subStr) {
         int count = 0;
         int startIndex = 0;
-        while(true) {
+        while (true) {
             int foundIndex = text.indexOf(subStr, startIndex);
-            if(foundIndex == -1) break;
+            if (foundIndex == -1) break;
             count++;
             startIndex = foundIndex + subStr.length();
         }
