@@ -9,6 +9,8 @@ import org.skypro.skyshop.product.Product;
 import org.skypro.skyshop.product.SimpleProduct;
 
 import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
 
 
 public class App {
@@ -36,7 +38,7 @@ public class App {
          productBasket.printTheBasket();
 
          System.out.println();
-         SearchEngine searchEngine = new SearchEngine(10);
+         /*SearchEngine searchEngine = new SearchEngine(10);
          searchEngine.add(simpleProduct);
          searchEngine.add(fixPriceProduct);
          searchEngine.add(discountedProduct);
@@ -44,13 +46,13 @@ public class App {
          Article articleMeet = new Article("Рыбу необходимо употреблять в пищу ежедневно.", "Рыба");
          searchEngine.add(articleOrange);
          searchEngine.add(articleMeet);
-        // Searchable[] results = searchEngine.search("Апельсин");
-        /* for (Searchable s : results) {
+         Searchable[] results = searchEngine.search("Апельсин");
+         for (Searchable s : results) {
              if (s != null) {
                  System.out.println(s.getStringRepresentation());
              }
-         }
-         System.out.println();*/
+         }*/
+         System.out.println();
          System.out.println("Исключения в Java");
          System.out.println();
          SimpleProduct simpleProductNew = new SimpleProduct("Сосиски", 10);
@@ -76,7 +78,7 @@ public class App {
              System.err.println(ex.getMessage());
          }
          System.out.println();
-         System.out.println("Поиск наилучшего соответствия:");
+         /*System.out.println("Поиск наилучшего соответствия:");
          searchEngine.add(new Article("Статья А", "hellopkjmkllhellolkll;;'';kkhellollllkjkhello"));
          searchEngine.add(new Article("Статья B", "hellojklkkhellol;'lp[;'olphellokjhkj"));
          searchEngine.add(new Article("Статья C", "hello"));
@@ -86,7 +88,7 @@ public class App {
          } catch (BestResultNotFound e) {
              System.err.println(e.getMessage());
          }
-         System.out.println();
+         System.out.println();*/
          System.out.println("Тема Framework: List");
          productBasket.deleteFromBasket("Мясо");
          productBasket.deleteFromBasket("orange");
@@ -104,7 +106,7 @@ public class App {
          System.out.println("Финальное содержимое корзины:");
          productBasket.printTheBasket();
          System.out.println();
-         System.out.println("Демонстрация SearchEngine:");
+         /*System.out.println("Демонстрация SearchEngine:");
         try {
             Searchable bestMatch = searchEngine.findBestMatch("hello");
             System.out.println("Лучший результат: " + bestMatch.getObjectName());
@@ -122,10 +124,26 @@ public class App {
             System.out.println("Лучший результат: " + bestMatch.getObjectName());
         } catch (BestResultNotFound e) {
             System.err.println(e.getMessage());
-        }
+        }*/
         System.out.println();
+        System.out.println("Тема Framework: Map");
+        productBasket.printTheBasket();
+        System.out.println();System.out.println("Поиск наилучшего соответствия:");
+        SearchEngine searchEngine = new SearchEngine(10);
+        searchEngine.add(new Article("Статья А", "hellopkjmkllhellolkll;;'';kkhellollllkjkhello"));
+        searchEngine.add(new Article("Статья B", "hellojklkkhellol;'lp[;'olphellokjhkj"));
+        searchEngine.add(new Article("Статья C", "hello"));
 
+        Map<String, Searchable> results = searchEngine.search("hello");
 
+        if (!results.isEmpty()) {
+            System.out.println("Найденные результаты:");
+            for (Map.Entry<String, Searchable> entry : results.entrySet()) {
+                System.out.println(entry.getValue().getStringRepresentation());
+            }
+        } else {
+            System.out.println("Совпадений не найдено.");
+        }
 
          System.out.println();
          System.out.println();

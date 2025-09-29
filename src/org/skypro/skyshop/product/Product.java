@@ -1,7 +1,8 @@
 package org.skypro.skyshop.product;
 
 import org.skypro.skyshop.Searchable;
-//import java.util.String;
+
+
 public abstract class Product implements Searchable {
 
     protected String productName;

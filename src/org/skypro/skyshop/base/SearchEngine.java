@@ -5,25 +5,25 @@ import org.skypro.skyshop.Searchable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 
 public class SearchEngine {
-
     private List<Searchable> elements;
-    //int currentSize = 0;
 
     public SearchEngine(int initialCapacity) {
-       elements = new ArrayList<>(initialCapacity);
+        elements = new ArrayList<>(initialCapacity);
     }
 
     public void add(Searchable element) {
         elements.add(element);
     }
 
-    public List<Searchable> search(String query) {
-        List<Searchable> result = new ArrayList<>();
+    public Map<String, Searchable> search(String query) {
+        Map<String, Searchable> result = new TreeMap<>(); // Используем TreeMap для автоматической сортировки по ключам
         for (Searchable item : elements) {
             if (item.searchTerm().contains(query)) {
-                result.add(item);
+                result.put(item.getObjectName(), item); // Ключ — имя объекта, значение — сам объект
             }
         }
         return result;
