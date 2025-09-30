@@ -16,14 +16,6 @@ public class DiscountedProduct extends Product {
         this.discountInWholePercentages = discountInWholePercentages;
     }
 
-    /* Правила для процента скидки — процент должен быть числом в диапазоне от 0 до 100 включительно.
-Слово «включительно» означает, что границы диапазона 0 и 100 тоже являются правильными значениями.
-Проверки по этим условиям нужно добавить в конструкторы классов. Если условия не выполняются, вам нужно выбросить
-IllegalArgumentException
- с сообщением, в котором раскрыты детали о том, какое правило не сработало.*/
-   // public static void checkPriceAndDiscount
-
-
     @Override
     public int getPrice() {
         return basicPrice - ((basicPrice * discountInWholePercentages) / 100);

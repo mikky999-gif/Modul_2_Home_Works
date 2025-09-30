@@ -3,31 +3,57 @@ package org.skypro.skyshop.base;
 import org.skypro.skyshop.BestResultNotFound;
 import org.skypro.skyshop.Searchable;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
+import java.util.*;
 
 public class SearchEngine {
-    private List<Searchable> elements;
+    private Set<Searchable> elements;
 
     public SearchEngine(int initialCapacity) {
-        elements = new ArrayList<>(initialCapacity);
+        elements = new HashSet<>(initialCapacity);
     }
 
     public void add(Searchable element) {
         elements.add(element);
     }
+    private static class NameLengthComparator implements Comparator<Searchable> {
+        @Override
+        public int compare(Searchable s1, Searchable s2) {
+            String name1 = s1.getObjectName();
+            String name2 = s2.getObjectName();
 
-    public Map<String, Searchable> search(String query) {
-        Map<String, Searchable> result = new TreeMap<>(); // Используем TreeMap для автоматической сортировки по ключам
+            int lengthComparison = Integer.compare(name1.length(), name2.length());
+
+            if (lengthComparison == 0) {
+                return name1.compareTo(name2);
+            }
+
+            return lengthComparison;
+        }
+    }
+
+    public SortedSet<Searchable> search(String query) {
+        SortedSet<Searchable> result = new TreeSet<>(new NameLengthComparator());
+
         for (Searchable item : elements) {
             if (item.searchTerm().contains(query)) {
-                result.put(item.getObjectName(), item); // Ключ — имя объекта, значение — сам объект
+                result.add(item);
             }
         }
+
         return result;
     }
+/*
+    public Set<Searchable> search(String query) {
+        Set<Searchable> result = new TreeSet<Searchable>();
+        for (Searchable item : elements) {
+            if (item.searchTerm().contains(query)) {
+                result.add(item);
+            }
+        }
+        return Set.of();
+    }*/
+
+
 
     public Searchable findBestMatch(String search) throws BestResultNotFound {
         if (search == null || search.isBlank()) {

@@ -11,6 +11,7 @@ import org.skypro.skyshop.product.SimpleProduct;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.SortedSet;
 
 
 public class App {
@@ -133,8 +134,7 @@ public class App {
         searchEngine.add(new Article("Статья А", "hellopkjmkllhellolkll;;'';kkhellollllkjkhello"));
         searchEngine.add(new Article("Статья B", "hellojklkkhellol;'lp[;'olphellokjhkj"));
         searchEngine.add(new Article("Статья C", "hello"));
-
-        Map<String, Searchable> results = searchEngine.search("hello");
+        /*Map<String, Searchable> results = searchEngine.search("hello");
 
         if (!results.isEmpty()) {
             System.out.println("Найденные результаты:");
@@ -143,9 +143,15 @@ public class App {
             }
         } else {
             System.out.println("Совпадений не найдено.");
-        }
-
-         System.out.println();
-         System.out.println();
+        }*/
+        System.out.println();
+        System.out.println("Тема Framework: Set");
+        SearchEngine engine = new SearchEngine(10);
+        engine.add(new Article("История", "Изучение истории начинается в 7 классе"));
+        engine.add(new Article("Математика","В 7 классе математика делится на алгебру, геометрию и ТВИС"));
+        SortedSet<Searchable> results = engine.search("класс");
+        results.forEach(System.out::println);
+        System.out.println();
+        System.out.println();
      }
 }

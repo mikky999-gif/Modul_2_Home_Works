@@ -1,5 +1,7 @@
 package org.skypro.skyshop;
 
+import java.util.Comparator;
+
 public interface Searchable {
 
     String searchTerm();
@@ -9,4 +11,5 @@ public interface Searchable {
     default String getStringRepresentation() {
         return getObjectName() + " - " + getContentType();
     }
+
 }

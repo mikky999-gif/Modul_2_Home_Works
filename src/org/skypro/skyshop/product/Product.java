@@ -2,6 +2,8 @@ package org.skypro.skyshop.product;
 
 import org.skypro.skyshop.Searchable;
 
+import java.util.Objects;
+
 
 public abstract class Product implements Searchable {
 
@@ -42,4 +44,17 @@ public abstract class Product implements Searchable {
     public String searchTerm() {
         return "Название товара: " + productName;
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Product other)) return false;
+        return productName.equals(other.productName);
+    }
+
+    @Override
+    public int hashCode() {
+        return productName.hashCode();
+    }
+
 }
