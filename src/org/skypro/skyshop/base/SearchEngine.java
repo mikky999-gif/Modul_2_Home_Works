@@ -4,6 +4,8 @@ import org.skypro.skyshop.BestResultNotFound;
 import org.skypro.skyshop.Searchable;
 
 import java.util.*;
+import java.util.SortedSet;
+import java.util.stream.Collectors;
 
 public class SearchEngine {
     private Set<Searchable> elements;
@@ -32,28 +34,10 @@ public class SearchEngine {
     }
 
     public SortedSet<Searchable> search(String query) {
-        SortedSet<Searchable> result = new TreeSet<>(new NameLengthComparator());
-
-        for (Searchable item : elements) {
-            if (item.searchTerm().contains(query)) {
-                result.add(item);
-            }
-        }
-
-        return result;
+        return elements.stream()
+                .filter(item -> item.searchTerm().contains(query))
+                .collect(Collectors.toCollection(() -> new TreeSet<>(new NameLengthComparator())));
     }
-/*
-    public Set<Searchable> search(String query) {
-        Set<Searchable> result = new TreeSet<Searchable>();
-        for (Searchable item : elements) {
-            if (item.searchTerm().contains(query)) {
-                result.add(item);
-            }
-        }
-        return Set.of();
-    }*/
-
-
 
     public Searchable findBestMatch(String search) throws BestResultNotFound {
         if (search == null || search.isBlank()) {

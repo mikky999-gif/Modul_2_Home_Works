@@ -1,5 +1,5 @@
 package org.skypro.skyshop.basket;
-import org.skypro.skyshop.product.*;
+import org.skypro.skyshop.product.Product;
 
 import java.util.*;
 
@@ -13,37 +13,31 @@ public class ProductBasket {
     }
 
     public int calculateTotalAmount() {
-        int totalSum = 0;
-        for (List<Product> productList : products.values()) {
-            for (Product p : productList) {
-                totalSum += p.getPrice();
-            }
-        }
-        return totalSum;
+        return products.values().stream()
+                .flatMap(Collection::stream)
+                .mapToInt(Product::getPrice)
+                .sum();
+    }
+
+    private long getSpecialCount() {
+        return products.values().stream()
+                .flatMap(Collection::stream)
+                .filter(Product::isSpecial)
+                .count();
     }
 
     public int specialProductsCount() {
-        int totalSpecialCount = 0;
-        for (List<Product> productList : products.values()) {
-            for (Product p : productList) {
-                if (p.isSpecial()) {
-                    totalSpecialCount++;
-                }
-            }
-        }
-        return totalSpecialCount;
+        return Math.toIntExact(getSpecialCount());
     }
-
 
     public void printTheBasket() {
         if (products.isEmpty()) {
             System.out.println("В корзине пусто");
         } else {
-            for (List<Product> productList : products.values()) {
-                for (Product p : productList) {
-                    System.out.println(p);
-                }
-            }
+            products.values().stream()
+                    .flatMap(Collection::stream)
+                    .forEach(System.out::println);
+
             System.out.println("Итого: <" + calculateTotalAmount() + ">");
             System.out.println("Специальных товаров: <" + specialProductsCount() + ">");
         }
