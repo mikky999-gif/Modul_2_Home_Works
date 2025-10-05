@@ -1,60 +1,53 @@
 package org.skypro.skyshop.basket;
-
-import java.util.ArrayList;
-import java.util.List;
 import org.skypro.skyshop.product.Product;
+
+import java.util.*;
 
 public class ProductBasket {
 
-    private static final int MAX_SIZE = 3;
-
-    private Product[] products = new Product[MAX_SIZE];
-    private int count = 0;
+    private Map<String, List<Product>> products = new HashMap<>();
 
     public void addProductIntoTheBasket(Product product) {
-        if (count >= MAX_SIZE) {
-            throw new IllegalStateException("Корзина переполнена.");
-        }
-        products[count++] = product;
+        List<Product> listForThisProduct = products.computeIfAbsent(product.getProductName(), k -> new ArrayList<>());
+        listForThisProduct.add(product);
     }
 
     public int calculateTotalAmount() {
-        int cost = 0;
-        for (int i = 0; i < count; i++) {
-            cost += products[i].getProductCost();
-        }
-        return cost;
+        return products.values().stream()
+                .flatMap(Collection::stream)
+                .mapToInt(Product::getPrice)
+                .sum();
     }
 
+    private long getSpecialCount() {
+        return products.values().stream()
+                .flatMap(Collection::stream)
+                .filter(Product::isSpecial)
+                .count();
+    }
+
+    public int specialProductsCount() {
+        return Math.toIntExact(getSpecialCount());
+    }
 
     public void printTheBasket() {
-        if (count == 0) {
-            System.out.println("в корзине пусто");
+        if (products.isEmpty()) {
+            System.out.println("В корзине пусто");
         } else {
-            for (int i = 0; i < count; i++) {
-                System.out.printf("%s: %d%n", products[i].getProductName(), products[i].getProductCost());
-            }
-            System.out.printf("Итого: %d%n", calculateTotalAmount());
+            products.values().stream()
+                    .flatMap(Collection::stream)
+                    .forEach(System.out::println);
+
+            System.out.println("Итого: <" + calculateTotalAmount() + ">");
+            System.out.println("Специальных товаров: <" + specialProductsCount() + ">");
         }
     }
 
-    public boolean findProductInTheBasket(String name) {
-        for (int i = 0; i < count; i++) {
-            if (name.equals(products[i].getProductName())) {
-                System.out.println(name + " - товар есть в корзине");
-                return true;
-
-            }
-        }
-        System.out.println(name + " - товар отсутствует в корзине");
-        return false;
-    }
-
-    public void clearBasket() {
-        for (int i = 0; i < count; i++) {
-            products[i] = null;
-        }
-        count = 0;
-        System.out.println("Корзина очищена");
+    public List<Product> deleteFromBasket(String name) {
+        List<Product> deletedProducts = new ArrayList<>();
+        List<Product> productsToRemove = products.getOrDefault(name, new ArrayList<>());
+        deletedProducts.addAll(productsToRemove);
+        products.remove(name);
+        return deletedProducts;
     }
 }
